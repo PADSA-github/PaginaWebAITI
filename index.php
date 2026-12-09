@@ -14,14 +14,16 @@
     <link rel="stylesheet" href="./css/movil.css">
     <link rel="stylesheet" href="./css/efectos.css">
     <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./js/bootstrap.min.js">
     <link rel="stylesheet" href="./animate.css/animate.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
     <!--Fonts-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Amaranth&family=Josefin+Slab&family=Montserrat&family=Poppins&display=swap" rel="stylesheet">
-
+</head>
+    <?php
+    include 'partials/header_index.php';
+    ?>
     <div class="introduction">
         <img src="img/aiti.png" alt="aiti logo" class="animate__animated animate__flipInX" style="--animate-duration: 1.7s;">
         <h1 class="logo-intro">
@@ -29,20 +31,26 @@
             <span class="logo-parts">Integrales</span>
             <span class="logo-parts">en</span>
             <span class="logo-parts">TI</span>
-
         </h1>
-
     </div>
     <?php
-    include 'partials/header_index.php';
+    $featured_result = null;
+    $featured = null;
+    try {
+        $featured_query = "SELECT * FROM posts_blog WHERE destacado=1";
+        $featured_result = mysqli_query($conecction, $featured_query);
+        $featured = $featured_result ? mysqli_fetch_assoc($featured_result) : null;
+    } catch (Throwable $e) {
+        $featured_result = null;
+    }
 
-    $featured_query = "SELECT * FROM posts_blog WHERE destacado=1";
-    $featured_result = mysqli_query($conecction, $featured_query);
-    $featured = mysqli_fetch_assoc($featured_result);
-
-    $featured_emp_query = "SELECT * FROM vacantes WHERE destacado=1";
-    $featured_emp_result = mysqli_query($conecction, $featured_emp_query);
-    $featured_emp = mysqli_fetch_assoc($featured_emp_result);
+    try {
+        $featured_emp_query = "SELECT * FROM vacantes WHERE destacado=1";
+        $featured_emp_result = mysqli_query($conecction, $featured_emp_query);
+        $featured_emp = $featured_emp_result ? mysqli_fetch_assoc($featured_emp_result) : null;
+    } catch (Throwable $e) {
+        $featured_emp = null;
+    }
     ?>
     <section class="inicio">
         <div class="container-fluid">
@@ -105,11 +113,11 @@
                                 </div>
                                 <div class="overlay">
                                     <div class="texto-back justify-content-center align-content-center">
-                                        <p style="line-height: 0.5;">Desarrollo de aplicaciones</p>
-                                        <p style="line-height: 0.5;">Administración de aplicaciones</p>
-                                        <p style="line-height: 0.5;">Definición de requerimientos e ideas de negocio</p>
-                                        <p style="line-height: 0.5;">Ejecución de Pruebas y QA</p>
-                                        <p style="line-height: 0.5;">Implementación de Soluciones </p>
+                                        <p>Desarrollo de aplicaciones</p>
+                                        <p>Administración de aplicaciones</p>
+                                        <p>Definición de requerimientos e ideas de negocio</p>
+                                        <p>Ejecución de Pruebas y QA</p>
+                                        <p>Implementación de Soluciones</p>
                                     </div>
                                 </div>
                             </div>
@@ -187,7 +195,7 @@
                     <img class="img-contenido" src="img/blog.gif">
                 </li>
                 <li class="blog-left">
-                    <?php if (mysqli_num_rows($featured_result) == 1) : ?>
+                    <?php if ($featured_result && mysqli_num_rows($featured_result) == 1 && $featured) : ?>
                         <section class="featured" style="margin-top: 1rem;">
                             <div class="container featured__container animate__animated animate__fadeInDown">
                                 <div class="post__thumbnail">
@@ -231,8 +239,6 @@
             </ul>
         </section>
     </section>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
-
     <?php
     include 'partials/footer_index.php';
     ?>

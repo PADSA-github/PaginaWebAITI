@@ -400,7 +400,7 @@ $filtro_lang = filter_var($_GET['filtro_lang'] ?? '', FILTER_SANITIZE_FULL_SPECI
         </div>
     </footer>
 
-    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
     <script>
         function toggleModoLenguaje() {
             const esNuevo = document.getElementById('modo_nuevo').checked;

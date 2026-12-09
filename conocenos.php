@@ -9,10 +9,10 @@
     <!--Boostrap y CSS-->
     <link rel="stylesheet" href="./css/index.css">
     <link rel="stylesheet" href="./css/header-nav-footer.css">
+    <link rel="stylesheet" href="./css/movil.css">
     <link rel="stylesheet" href="./css/efectos.css">
     <link rel="stylesheet" href="./css/pag-conocenos.css">
     <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./js/bootstrap.min.js">
     <link rel="stylesheet" href="./animate.css/animate.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
     <!--Fonts-->
@@ -76,7 +76,7 @@
         <div class="grid">
             <div class="container">
                 <div class="row valores d-flex justify-content-center">
-                    <div class="col elemento">
+                    <div class="col-12 col-sm-6 col-lg-3 elemento">
                         <div class="box" style="background-image: url(img/mision.jpg)">
                             <h3 class="text-center"> Misión </h3>
                             <div class="back">
@@ -86,7 +86,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col elemento">
+                    <div class="col-12 col-sm-6 col-lg-3 elemento">
                         <div class="box" style="background-image: url(img/vision.jpg)">
                             <h3 class="text-center"> Visión </h3>
                             <div class="back">
@@ -97,7 +97,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col elemento">
+                    <div class="col-12 col-sm-6 col-lg-3 elemento">
                         <div class="box" style="background-image: url(img/objetivo.jpg)">
                             <h3 class="text-center"> Objetivos</h3>
                             <div class="back">
@@ -106,7 +106,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col elemento">
+                    <div class="col-12 col-sm-6 col-lg-3 elemento">
                         <div class="box" style="background-image: url(img/valores.jpg)">
                             <h3 class="text-center"> Valores </h3>
                             <div class="back">

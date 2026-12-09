@@ -36,8 +36,10 @@ body.examen-body {
     color: var(--aiti-text-main);
     font-family: 'Montserrat', sans-serif;
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
+    overflow-x: clip;
 }
 
 /* Encabezado y Navegación idéntico al sitio principal */
@@ -650,4 +652,33 @@ body.examen-body {
 .examen-footer a {
     color: var(--aiti-accent);
     text-decoration: none;
+}
+
+@media screen and (max-width: 767.98px) {
+    .examen-body input,
+    .examen-body select,
+    .examen-body textarea {
+        font-size: 16px !important;
+    }
+
+    .examen-navbar .container {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .breakdown-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .breakdown-progress {
+        width: 100%;
+        flex-basis: 100%;
+        margin: 4px 0;
+        order: 3;
+    }
+
+    .examen-main-title {
+        font-size: 1.6rem;
+    }
 }

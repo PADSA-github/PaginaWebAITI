@@ -1,171 +1,183 @@
-/* Pagina Conocenos */
-
-
+/* Página Conócenos */
 
 .about-inicio-left {
-    flex-basis: 55%;
-    
-   }
-   
-   .about-inicio-right {
-      margin-top: 50px;
-      flex-basis: 45%;
-      background-color:rgba(10, 24, 87, 0.733);
-      text-align: center;
-      justify-content: center;
-  }
-  
-  .about-inicio-right p  {
-    font-size: 20px;
-    text-align: center;
-      margin-bottom: 30px;
-      line-height: 1.2;
-     padding: 10px;
-  }
+  flex-basis: 55%;
+}
 
-  .conocenos-img{
-    height: 450px;
-    width: 450px;
-    align-self: center;
-  }
+.about-inicio-right {
+  margin-top: 50px;
+  flex-basis: 45%;
+  background-color: rgba(10, 24, 87, 0.78);
+  text-align: center;
+  justify-content: center;
+  padding: 20px;
+  border-radius: 8px;
+}
 
-  .conocenos-img:hover {
-    transform: scale(1.4); 
-  }
-  
+.about-inicio-right p {
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  padding: 6px;
+}
 
-  /* Valores */
-  .valores {
-    padding:20px 0;
-    cursor: pointer;
-  }
-  .elemento {
-    margin-bottom:10px;
-  }
-  
-  .elemento .box {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align:center;
-    background-repeat:no-repeat;
-    background-size:cover;
-    background-position:center;
-    height:450px;
-    
-    position:relative;
-    overflow:hidden;
-    background-color: #008CBA;
-    font-weight:bold;
-    color: white;
-  }
+.conocenos-img {
+  max-width: 100%;
+  width: min(450px, 100%);
+  height: auto;
+  align-self: center;
+}
 
-  .elemento .back {
-    font-weight:bold;
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background-color:black;
-    transition:opacity 0.15s ease-in;
-    opacity:0;
-    padding-top:50px;
-    color:#fff;
-  }
-  
-  .elemento:hover .back {
-    opacity:1;
-  }
-  
-  .elemento .cont {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align:center;
-    font-weight:bold;
-    font-size: 18px;
-    margin:2px;
-  }
-  
-  /* Clientes*/
+.conocenos-img:hover {
+  transform: scale(1.1);
+}
 
-  #clientes{
-    margin-top: 40px;
-    margin-bottom: 40px;
-    margin-left: 10px;
-    margin-right: 10px;
-  }
+/* Valores */
+.valores {
+  padding: 20px 0;
+  cursor: pointer;
+}
 
-.img-contenido-clientes{
-  height: 300px;
-  width: 300px;
-  
+.elemento {
+  margin-bottom: 16px;
+}
+
+.elemento .box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  background-color: #008CBA;
+  font-weight: bold;
+  color: white;
+  border-radius: 8px;
+}
+
+.elemento .back {
+  font-weight: bold;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(4, 37, 60, 0.93);
+  transition: opacity 0.25s ease-in;
+  opacity: 0;
+  padding: 24px 16px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.elemento:hover .back,
+.elemento.is-active .back {
+  opacity: 1;
+}
+
+.elemento .cont {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 4px 0;
+}
+
+/* Clientes */
+#clientes {
+  margin: 40px 10px;
+}
+
+.img-contenido-clientes {
+  max-width: 100%;
+  width: min(300px, 100%);
+  height: auto;
 }
 
 /* Innovando */
-
-.innova-right p  {
-  font-size: 20px;
-	max-width: 800px;
-	margin-bottom: 35px;
-	line-height: 1.5;
-	text-align: left;
-	padding-left: 50;
+.innova-right p {
+  font-size: 18px;
+  max-width: 800px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+  text-align: left;
+  padding-left: 0;
 }
+
 .innova-left {
   background-image: url(../img/innovation.jpg);
   flex-basis: 45%;
- }
+}
 
- .innova-right {
-	flex-basis: 55%;
+.innova-right {
+  flex-basis: 55%;
   color: white;
 }
 
-
 .title-container2 {
-  position: absolute;
-  bottom: 200px;
+  position: relative;
+  padding-top: 120px;
   width: 100%;
   height: auto;
 }
 
-
-/*----------------------------------------------Móvil-------------------------------------------------------------*/
-
-@media screen and (max-width: 600px) {
-
+/* Móvil y Tablet */
+@media screen and (max-width: 991.98px) {
   #about-inicio {
-    display: grid;
-    gap: 5px;
-    grid-template:
-      "header"  80px
-      "inicio"  800px
-      "main"    auto
-      "footer"  25px;
-  
+    display: flex;
+    flex-direction: column;
   }
-   
-  .about-inicio-left {
-    display:none;
-   }
 
-   .about-inicio-right {
-    margin-top: 40px;
-    padding-bottom: 20%;
-   }
-   .about-inicio-right p  {
-    padding: 5px !important;
+  .about-inicio-left {
+    display: none;
   }
+
+  .about-inicio-right {
+    margin-top: 16px;
+    padding: 18px;
+  }
+
+  .about-inicio-right p {
+    font-size: 15px;
+    padding: 4px !important;
+  }
+
+  .valores {
+    margin: 0;
+  }
+
+  .elemento {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
   .elemento .box {
-  width: 180px;
-  margin-right: -50px;
+    width: 100%;
+    margin-right: 0;
+    height: 280px;
   }
-  
+
   .elemento .cont {
-  font-size: 12px;
-  
+    font-size: 14px;
+  }
+
+  .card-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    width: 100%;
   }
 
   .clientes-left p {
@@ -173,13 +185,15 @@
   }
 
   .innova-left {
-      display: none;
+    display: none;
   }
+
   .innova-right {
     flex-basis: 100%;
-    margin-bottom: 15rem;
-}
+    margin-bottom: 2rem;
+  }
 
-
-
+  .innova-right p {
+    font-size: 15px;
+  }
 }

@@ -385,7 +385,7 @@ if (file_exists($retos_file)) {
     </footer>
 
     <!-- Scripts -->
-    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
     <script src="js/examen.js"></script>
 </body>
 </html>
