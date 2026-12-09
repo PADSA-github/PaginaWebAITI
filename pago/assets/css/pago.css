@@ -1,0 +1,523 @@
+/**
+ * ============================================================================
+ * HOJA DE ESTILOS DEL MÓDULO DE PAGOS OPENPAY (AI-TI)
+ * 100% Homogéneo con el Look & Feel corporativo y tonos azules de AI-TI
+ * ============================================================================
+ */
+
+:root {
+    --aiti-primary: #073E63;
+    --aiti-primary-dark: #04253c;
+    --aiti-primary-light: #0d5c8f;
+    --aiti-accent: #289CC7;
+    --aiti-accent-hover: #1f7d9f;
+    --aiti-cyan-light: #e0f2fe;
+    --aiti-cyan-subtle: #f0f7fb;
+    --aiti-bg-light: #F4F7FB;
+    --aiti-card-bg: #FFFFFF;
+    --aiti-text-main: #2C3E50;
+    --aiti-text-muted: #64748B;
+    --aiti-border: #E2E8F0;
+    --aiti-border-focus: #289CC7;
+
+    --aiti-success: #10B981;
+    --aiti-warning: #F59E0B;
+    --aiti-danger: #EF4444;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-soft: 0 4px 15px rgba(7, 62, 99, 0.08);
+    --shadow-hover: 0 10px 25px rgba(7, 62, 99, 0.15);
+    --transition: all 0.25s ease-in-out;
+}
+
+body.pago-body {
+    background-color: var(--aiti-bg-light);
+    color: var(--aiti-text-main);
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Encabezado y Navegación idéntico a AI-TI */
+.pago-navbar {
+    background-color: var(--aiti-primary);
+    padding: 12px 0;
+    box-shadow: 0 2px 12px rgba(4, 37, 60, 0.2);
+}
+
+.pago-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.pago-brand img {
+    height: 48px;
+    transition: var(--transition);
+}
+
+.pago-brand:hover img {
+    transform: scale(1.03);
+}
+
+.pago-brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+}
+
+.pago-brand-subtitle {
+    font-size: 0.72rem;
+    color: var(--aiti-accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.pago-nav-link {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    padding: 6px 12px;
+    transition: var(--transition);
+}
+
+.pago-nav-link:hover {
+    color: var(--aiti-accent) !important;
+}
+
+.pago-nav-link::after {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    margin: auto;
+    background-color: var(--aiti-accent);
+    width: 0%;
+    content: "";
+    height: 3px;
+    transition: all 0.4s ease;
+}
+
+.pago-nav-link:hover::after {
+    width: 100%;
+}
+
+/* Banner Hero en azules AI-TI */
+.pago-hero-banner {
+    background: linear-gradient(135deg, var(--aiti-primary) 0%, #0A4F7C 50%, var(--aiti-primary-dark) 100%);
+    color: #ffffff;
+    padding: 2.2rem 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(7, 62, 99, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.pago-hero-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--aiti-accent) 0%, #60A5FA 50%, var(--aiti-accent) 100%);
+}
+
+.pago-hero-title {
+    font-weight: 800;
+    font-size: 1.9rem;
+    letter-spacing: -0.5px;
+}
+
+.pago-hero-desc {
+    color: #BAE6FD;
+    font-size: 0.95rem;
+}
+
+/* Tarjeta Principal */
+.pago-card {
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--aiti-border);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.pago-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Pestañas de Métodos de Pago en azules AI-TI */
+.nav-pago {
+    border-bottom: 2px solid var(--aiti-border);
+    background-color: #f8fafc;
+    padding: 0.5rem 1rem 0;
+    gap: 0.5rem;
+}
+
+.nav-pago .nav-link {
+    color: var(--aiti-text-muted);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1rem 1.75rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 8px 8px 0 0;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.nav-pago .nav-link:hover {
+    color: var(--aiti-primary);
+    background-color: rgba(40, 156, 199, 0.08);
+}
+
+.nav-pago .nav-link.active {
+    color: var(--aiti-primary);
+    background-color: #ffffff;
+    border-bottom: 3px solid var(--aiti-accent);
+    font-weight: 700;
+    box-shadow: 0 -2px 8px rgba(7, 62, 99, 0.04);
+}
+
+.badge-method {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    background-color: var(--aiti-cyan-light);
+    color: #0369A1;
+    font-weight: 700;
+    border: 1px solid #bae6fd;
+}
+
+/* Inputs y Formularios con foco en azul AI-TI */
+.form-label {
+    color: var(--aiti-text-main);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.form-control, .form-select {
+    border: 1.5px solid var(--aiti-border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.9rem;
+    color: var(--aiti-text-main);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--aiti-border-focus);
+    box-shadow: 0 0 0 0.25rem rgba(40, 156, 199, 0.18);
+    outline: none;
+}
+
+.form-control.is-invalid {
+    border-color: var(--aiti-danger);
+    box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.15);
+}
+
+/* Tarjeta Virtual Interactiva en tonos azules corporativos */
+.credit-card-preview {
+    background: linear-gradient(135deg, var(--aiti-primary-dark) 0%, var(--aiti-primary) 55%, #0B4F7D 100%);
+    border-radius: 14px;
+    color: #ffffff;
+    padding: 1.5rem;
+    box-shadow: 0 12px 28px rgba(7, 62, 99, 0.28);
+    margin-bottom: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.credit-card-preview::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(40, 156, 199, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+}
+
+.credit-card-preview::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(7, 62, 99, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+}
+
+.card-chip {
+    width: 44px;
+    height: 32px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+}
+
+.card-number-display {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.35rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.35);
+}
+
+.card-holder-display {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: #e0f2fe;
+}
+
+.card-expiry-display {
+    font-size: 0.95rem;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Botones AI-TI */
+.btn-aiti {
+    background-color: var(--aiti-primary);
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1.6rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(7, 62, 99, 0.2);
+}
+
+.btn-aiti:hover:not(:disabled) {
+    background-color: var(--aiti-accent);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(40, 156, 199, 0.3);
+}
+
+.btn-aiti:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-aiti-outline {
+    background-color: transparent;
+    color: var(--aiti-primary);
+    border: 2px solid var(--aiti-primary);
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 1.4rem;
+    transition: var(--transition);
+}
+
+.btn-aiti-outline:hover {
+    background-color: var(--aiti-primary);
+    color: #ffffff;
+}
+
+.btn-aiti-accent {
+    background-color: var(--aiti-accent);
+    color: #ffffff;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1.6rem;
+    transition: var(--transition);
+}
+
+.btn-aiti-accent:hover:not(:disabled) {
+    background-color: var(--aiti-accent-hover);
+    color: #ffffff;
+}
+
+/* Resumen del Pedido */
+.resumen-box {
+    background: var(--aiti-cyan-subtle);
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+}
+
+.resumen-total {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--aiti-primary);
+    line-height: 1.1;
+}
+
+/* Badges de Seguridad */
+.security-badge-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--aiti-text-muted);
+    font-weight: 600;
+}
+
+.security-badge-item i {
+    color: var(--aiti-accent);
+    font-size: 1.05rem;
+}
+
+/* Ficha de Pago SPEI */
+.spei-card {
+    background: #ffffff;
+    border: 2px solid #bae6fd;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+.spei-header {
+    background: #f0f9ff;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 2px solid #bae6fd;
+}
+
+.spei-data-table {
+    width: 100%;
+}
+
+.spei-data-table tr td {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.spei-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.spei-label {
+    font-weight: 600;
+    color: var(--aiti-text-muted);
+    font-size: 0.9rem;
+    width: 35%;
+}
+
+.spei-value {
+    font-weight: 700;
+    color: var(--aiti-text-main);
+    font-size: 1.1rem;
+}
+
+.spei-clabe-box {
+    background: #f8fafc;
+    border: 2px dashed var(--aiti-accent);
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--aiti-primary);
+}
+
+.btn-copy {
+    background: var(--aiti-cyan-light);
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.btn-copy:hover {
+    background: var(--aiti-accent);
+    color: #ffffff;
+    border-color: var(--aiti-accent);
+}
+
+.spei-steps {
+    background: #f8fafc;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    border: 1px solid var(--aiti-border);
+}
+
+.spei-step-num {
+    width: 28px;
+    height: 28px;
+    background-color: var(--aiti-primary);
+    color: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-right: 0.6rem;
+}
+
+/* Indicador de Estado en Vivo (Polling) */
+.live-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid #fde68a;
+}
+
+.live-status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #d97706;
+    border-radius: 50%;
+    animation: aitiPulse 1.5s infinite;
+}
+
+@keyframes aitiPulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* Presets de Servicios */
+.btn-preset {
+    border: 1.5px solid var(--aiti-border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    background: #ffffff;
+}
+
+.btn-preset:hover, .btn-preset.active {
+    border-color: var(--aiti-accent);
+    background-color: var(--aiti-cyan-subtle);
+    color: var(--aiti-primary);
+}
+
+/* Estilos de Impresión */
+@media print {
+    body { background: #fff !important; }
+    .no-print, .pago-navbar, .pago-hero-banner, footer, .btn-print, .btn-volver { display: none !important; }
+    .spei-card, .pago-card { border: 1px solid #000 !important; box-shadow: none !important; }
+}
