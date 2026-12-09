@@ -494,7 +494,7 @@ $color_score = ($puntos_totales >= 15) ? '#289CC7' : (($puntos_totales >= 10) ? 
     </footer>
 
     <!-- Scripts -->
-    <script src="../js/bootstrap.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
     <script src="js/examen.js"></script>
 </body>
 </html>

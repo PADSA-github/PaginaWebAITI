@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="./css/blog.css">
     
     <link rel="stylesheet" href="./css/header-nav-footer.css">
+    <link rel="stylesheet" href="./css/movil.css">
     <link rel="stylesheet" href="./css/efectos.css">
     <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./js/bootstrap.min.js">
     <link rel="stylesheet" href="./animate.css/animate.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css">
     <!--Fonts-->

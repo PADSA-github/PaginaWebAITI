@@ -16,7 +16,6 @@ unset($_SESSION['signin-data']);
     <title>Iniciar Sesión </title>
     <link rel="stylesheet" href="./css/blog.css">
     <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <link rel="stylesheet" href="./js/bootstrap.min.js">
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

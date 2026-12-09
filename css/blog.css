@@ -100,7 +100,41 @@
 
 
 .featured {
-    margin-top: 9rem;
+    margin-top: 2.5rem;
+}
+
+.blog-page-main {
+    flex: 1 0 auto;
+    padding-top: 84px;
+    padding-bottom: 80px;
+    background-color: #ffffff;
+}
+
+.blog-hero {
+    background: linear-gradient(135deg, #073E63 0%, #0d5c8f 100%);
+    color: #ffffff;
+    padding: 2.25rem 1rem;
+    text-align: center;
+}
+
+.blog-hero h1 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.blog-hero p {
+    color: #e0f2fe;
+    margin-bottom: 0;
+}
+
+.blog-empty-state {
+    max-width: 620px;
+    margin: 3rem auto;
+    padding: 2.5rem 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    text-align: center;
 }
 
 .featured__container {
@@ -166,19 +200,23 @@
 }
 
 .singlepost__container {
-    padding-top: 100px;
-    width: var(--form-width);
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
     background-color: #073E63;
-    padding: 1rem 2rem 3rem;
+    padding: 1.5rem 2rem 3rem;
+    border-radius: 8px;
 }
 
 .singlepost__thumbnail {
-    margin: 1.5rem 8rem 1rem 8rem; 
+    margin: 1.5rem auto;
+    max-width: 720px;
 }
 
 
 .post__body-singlepost{
-    margin: 1.5rem 5rem 1rem 10rem; 
+    margin: 1.5rem 0 1rem;
+    line-height: 1.7;
 }
 
 /* Pagina categorias */
@@ -206,7 +244,9 @@
 .form__section {
     display: grid;
     place-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px 16px;
 }
 
 .form__section-container {
@@ -502,9 +542,19 @@ input, textarea, select {
 
 /* Media Queries Movil*/
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 991.98px) {
+    :root {
+        --container-width-md: 94%;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+
     section {
-        margin-top: 2rem;
+        margin-top: 1.5rem;
     }
 
     h1 {
@@ -562,6 +612,7 @@ input, textarea, select {
         box-shadow: 2rem 0 4rem rgba(0, 0, 0, 0.4);
         left: -120%;
         height: 100vh;
+        height: 100dvh;
         transition: var(--transition);
     }
 
@@ -593,7 +644,7 @@ input, textarea, select {
 }
 
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 991.98px) {
     .posts {
         padding-bottom: 50px;
     }
